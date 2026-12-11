@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fx:id="telaScroll" fitToWidth="true" fitToHeight="true" prefWidth="900.0" prefHeight="720.0"
+            style="-fx-font-size: 16px;"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.com.lavacao.controller.ClienteController">
+    <content>
+        <VBox spacing="10.0">
+            <fx:define>
+                <TextField fx:id="nomeField" promptText="Nome completo"/>
+                <TextField fx:id="telefoneField" promptText="Telefone para contato"/>
+                <TextField fx:id="emailField" promptText="E-mail para contato"/>
+            </fx:define>
+            <padding>
+                <Insets top="24.0" right="24.0" bottom="24.0" left="24.0"/>
+            </padding>
+            <children>
+                <Label text="Clientes" style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
+                <Label fx:id="formularioTitulo" text="Novo cliente" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+                <Label text="O nome é obrigatório. Telefone e e-mail são opcionais." wrapText="true"/>
+                <Label text="Nome *" labelFor="$nomeField"/>
+                <fx:reference source="nomeField"/>
+                <Label text="Telefone" labelFor="$telefoneField"/>
+                <fx:reference source="telefoneField"/>
+                <Label text="E-mail" labelFor="$emailField"/>
+                <fx:reference source="emailField"/>
+                <FlowPane hgap="10.0" vgap="10.0">
+                    <children>
+                        <Button fx:id="salvarButton" text="Salvar cliente" onAction="#salvar" defaultButton="true"/>
+                        <Button text="Limpar formulário" onAction="#limparFormulario"/>
+                    </children>
+                </FlowPane>
+                <Label text="Clientes cadastrados" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+                <TableView fx:id="clientesTable" minHeight="180.0" prefHeight="250.0" VBox.vgrow="ALWAYS">
+                    <placeholder><Label text="Nenhum cliente para exibir."/></placeholder>
+                    <columns>
+                        <TableColumn fx:id="nomeColumn" text="Nome" minWidth="100.0" prefWidth="250.0"/>
+                        <TableColumn fx:id="telefoneColumn" text="Telefone" minWidth="100.0" prefWidth="180.0"/>
+                        <TableColumn fx:id="emailColumn" text="E-mail" minWidth="100.0" prefWidth="250.0"/>
+                    </columns>
+                </TableView>
+                <FlowPane hgap="10.0" vgap="10.0">
+                    <children>
+                        <Button fx:id="editarButton" text="Editar selecionado" onAction="#editar"/>
+                        <Button fx:id="excluirButton" text="Excluir selecionado" onAction="#excluir"/>
+                        <Button text="Atualizar lista" onAction="#carregarClientes"/>
+                    </children>
+                </FlowPane>
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>
